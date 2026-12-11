@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    .image-container {
+      text-align: center; /* Căn giữa ảnh và chữ */
+      margin: 20px auto;  /* Căn giữa khối khung hình trong trang */
+      max-width: 800px;   /* Giới hạn chiều rộng tối đa cho ảnh ngang */
+    }
+
+    .image-container img {
+      width: 100%;        /* Ảnh tự co giãn theo khung nhưng không vượt quá max-width */
+      height: auto;       /* Giữ nguyên tỷ lệ ảnh ngang, không bị méo */
+      display: block;     /* Loại bỏ khoảng trống thừa dưới chân ảnh */
+      margin: 0 auto;     /* Đảm bảo ảnh luôn nằm giữa */
+      border-radius: 8px; /* Bo góc nhẹ cho đẹp (tùy chọn) */
+    }
+
+    .image-container figcaption {
+      margin-top: 8px;    /* Khoảng cách giữa ảnh và dòng mô tả */
+      font-size: 14px;    /* Cỡ chữ mô tả */
+      color: #555;        /* Màu chữ xám dịu mắt */
+      font-style: italic; /* In nghiêng dòng mô tả */
+    }
+  </style>
+</head>
+<body>
+<header class="header">
+    <h1>Bài tập 37</h1>
+    <a class="home-link" href="index.html">🎬 Movie Discovery App</a>
+  <figure class="image-container">
+    <img src="images/anh13.jpg" alt="Mô tả ngắn gọn về ảnh">
+    <figcaption>Kết quả bài tập 37.</figcaption>
+  </figure>
+
+</body>
+</html>

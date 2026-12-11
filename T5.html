@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T5 - Đếm ngược</title>
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; padding: 60px; }
+  #time { font-size: 80px; font-weight: bold; color: #d9534f; margin: 20px; }
+  button { padding: 10px 24px; font-size: 16px; cursor: pointer; }
+</style>
+</head>
+<body>
+  <h1>Bài tập T5: Đồng hồ đếm ngược</h1>
+  <div id="time">10</div>
+  <button id="start">Bắt đầu</button>
+  <script>
+    let timer = null;
+    const display = document.getElementById("time");
+
+    function countdown() {
+      if (timer !== null) clearInterval(timer);   // tránh chạy trùng
+      let sec = 10;
+      display.textContent = sec;
+      timer = setInterval(function () {
+        sec--;
+        display.textContent = sec;
+        if (sec <= 0) {
+          clearInterval(timer);                  // dừng khi về 0
+          timer = null;
+          display.textContent = "0 - Hết giờ!";
+        }
+      }, 1000);
+    }
+    document.getElementById("start").addEventListener("click", countdown);
+  </script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K6 - Bàn phím</title>
+<style>
+  body { margin: 0; height: 100vh; overflow: hidden; font-family: Arial, sans-serif; }
+  h2, p { text-align: center; }
+  #box { position: absolute; left: calc(50% - 50px); top: 200px; width: 100px; height: 100px;
+         background: #ff9800; border-radius: 8px; transition: top .05s; }
+</style>
+</head>
+<body>
+  <h2>Bài tập K6: Dùng phím mũi tên LÊN / XUỐNG</h2>
+  <p>Bấm phím ↑ hoặc ↓ để di chuyển khối.</p>
+  <div id="box"></div>
+  <script>
+    const box = document.getElementById("box");
+    const step = 20;
+
+    document.addEventListener("keydown", function (e) {
+      let top = box.offsetTop;
+      if (e.key === "ArrowUp") {
+        top -= step;
+        e.preventDefault();               // chặn cuộn trang
+      } else if (e.key === "ArrowDown") {
+        top += step;
+        e.preventDefault();
+      } else {
+        return;
+      }
+      // giữ khối trong cửa sổ
+      top = Math.max(0, Math.min(window.innerHeight - box.offsetHeight, top));
+      box.style.top = top + "px";
+    });
+  </script>
+</body>
+</html>

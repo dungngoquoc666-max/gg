@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K8 - BMI</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 380px; margin: 50px auto; }
+  label { display: block; margin-top: 12px; }
+  input { width: 100%; padding: 8px; box-sizing: border-box; font-size: 16px; }
+  button { margin-top: 16px; padding: 10px 20px; font-size: 16px; cursor: pointer; }
+  #kq { margin-top: 20px; font-size: 18px; }
+</style>
+</head>
+<body>
+  <h1>Bài tập K8: Tính chỉ số BMI</h1>
+  <label>Cân nặng (kg): <input type="number" id="kg" step="0.1" min="0"></label>
+  <label>Chiều cao (m): <input type="number" id="m" step="0.01" min="0"></label>
+  <button onclick="tinhBMI()">Tính BMI</button>
+  <div id="kq"></div>
+  <script>
+    function phanLoai(bmi) {
+      if (bmi < 18.5) return "Thiếu cân";
+      if (bmi < 25)   return "Bình thường";
+      return "Thừa cân";
+    }
+
+    function tinhBMI() {
+      const kg = parseFloat(document.getElementById("kg").value);
+      const m  = parseFloat(document.getElementById("m").value);
+      const kq = document.getElementById("kq");
+      if (!(kg > 0) || !(m > 0)) {
+        kq.textContent = "Vui lòng nhập cân nặng và chiều cao hợp lệ!";
+        return;
+      }
+      const bmi = kg / (m * m);
+      kq.innerHTML = "BMI = <b>" + bmi.toFixed(1) + "</b><br>Phân loại: <b>" + phanLoai(bmi) + "</b>";
+    }
+  </script>
+</body>
+</html>

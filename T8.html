@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T8 - Bảng cửu chương</title>
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; padding: 40px; }
+  #bang { display: inline-block; text-align: left; font-size: 20px; line-height: 1.6;
+          border: 1px solid #ccc; padding: 10px 30px; border-radius: 8px; }
+  input, button { padding: 6px 12px; font-size: 16px; }
+</style>
+</head>
+<body>
+  <h1>Bài tập T8: Bảng cửu chương</h1>
+  <input type="number" id="n" value="7" min="1">
+  <button onclick="hienThi()">Hiển thị</button>
+  <br><br>
+  <div id="bang"></div>
+  <script>
+    function hienThi() {
+      const n = parseInt(document.getElementById("n").value) || 7;
+      let html = "<b>Bảng cửu chương " + n + "</b><br>";
+      for (let i = 1; i <= 10; i++) {
+        html += n + " x " + i + " = " + (n * i) + "<br>";
+      }
+      document.getElementById("bang").innerHTML = html;
+    }
+    hienThi(); // mặc định số 7
+  </script>
+</body>
+</html>

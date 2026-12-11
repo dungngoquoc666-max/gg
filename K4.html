@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K4 - Phân trang</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 400px; margin: 40px auto; }
+  ul { list-style: none; padding: 0; }
+  li { padding: 8px 12px; border-bottom: 1px solid #ddd; }
+  #pages button { margin: 2px; padding: 6px 12px; cursor: pointer; }
+  #pages button.active { background: #007bff; color: #fff; border: 1px solid #007bff; }
+</style>
+</head>
+<body>
+  <h1>Bài tập K4: Phân trang</h1>
+  <ul id="list"></ul>
+  <div id="pages"></div>
+  <script>
+    const items = [];
+    for (let i = 1; i <= 50; i++) items.push("Mục " + i);
+    const perPage = 10;
+    const totalPages = Math.ceil(items.length / perPage);
+
+    function showPage(page) {
+      const start = (page - 1) * perPage;
+      const list = document.getElementById("list");
+      list.innerHTML = "";
+      items.slice(start, start + perPage).forEach(function (text) {
+        const li = document.createElement("li");
+        li.textContent = text;
+        list.appendChild(li);
+      });
+      // cập nhật nút đang chọn
+      document.querySelectorAll("#pages button").forEach(function (b, idx) {
+        b.classList.toggle("active", idx + 1 === page);
+      });
+    }
+
+    const pages = document.getElementById("pages");
+    for (let p = 1; p <= totalPages; p++) {
+      const b = document.createElement("button");
+      b.textContent = p;
+      b.addEventListener("click", function () { showPage(p); });
+      pages.appendChild(b);
+    }
+    showPage(1);
+  </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K5 - Kéo thả</title>
+<style>
+  body { margin: 0; height: 100vh; overflow: hidden; font-family: Arial, sans-serif; }
+  h2 { text-align: center; }
+  #box { position: absolute; left: 100px; top: 100px; width: 120px; height: 120px;
+         background: #28a745; color: #fff; display: flex; align-items: center;
+         justify-content: center; cursor: grab; user-select: none; border-radius: 8px; }
+  #box.dragging { cursor: grabbing; opacity: .8; }
+</style>
+</head>
+<body>
+  <h2>Bài tập K5: Kéo thả bằng mousedown / mousemove / mouseup</h2>
+  <div id="box">Kéo tôi</div>
+  <script>
+    const box = document.getElementById("box");
+    let dragging = false, offsetX = 0, offsetY = 0;
+
+    box.addEventListener("mousedown", function (e) {
+      dragging = true;
+      offsetX = e.clientX - box.offsetLeft;   // khoảng cách từ con trỏ đến góc khối
+      offsetY = e.clientY - box.offsetTop;
+      box.classList.add("dragging");
+    });
+
+    document.addEventListener("mousemove", function (e) {
+      if (!dragging) return;
+      box.style.left = (e.clientX - offsetX) + "px";
+      box.style.top  = (e.clientY - offsetY) + "px";
+    });
+
+    document.addEventListener("mouseup", function () {
+      dragging = false;
+      box.classList.remove("dragging");
+    });
+  </script>
+</body>
+</html>
